@@ -1,0 +1,37 @@
+# Secrets and credentials
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.kdbx
+*.age
+*.gpg
+*credentials*
+*secrets*
+*recovery-codes*
+
+# Databases and private data
+*.db
+*.sqlite
+*.sqlite3
+*.vault
+
+# Backups and temporary files
+backups/
+*.bak
+*.tmp
+*.log
+
+# Generated software and dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+build/
+dist/
+
+# Operating system files
+.DS_Store
+Thumbs.db
