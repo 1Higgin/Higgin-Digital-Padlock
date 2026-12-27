@@ -117,10 +117,25 @@ const topics = [
  verify:"Record the backup date and destination, and confirm that a sample restoration works.",
  caution:"A checksum confirms that a file matches a known reference. It does not prove the original file was trustworthy."
 },
+
 {
  id:"privacy", name:"Internet privacy", group:"Privacy",
- summary:"Browser settings, tracking, cookies and metadata.",
- ready:false
+ summary:"Browser settings, tracking, cookies, permissions and online exposure.",
+ ready:true,
+ intro:"Using the internet involves sharing information with websites, service providers and other organisations. Some information is necessary for a service to work; other information may be collected for advertising, profiling or analytics. Privacy protection means understanding and controlling that exposure where practical.",
+ why:"Reducing unnecessary data collection can limit profiling, unwanted tracking and exposure of personal information. Privacy settings involve trade-offs: blocking everything can break websites, while allowing everything gives away more information than may be necessary.",
+ steps:[
+  ["Understand what information websites can receive","Websites can receive information such as your IP address, browser and device details, pages visited and information you submit. Cookies and similar technologies can remember activity. Some data is collected by the website itself; other data may be shared with third parties. Private browsing does not make you anonymous or hide activity from your internet provider."],
+  ["Review browser privacy settings","Open your browser settings and find its privacy and security section. Review tracking protection, third-party cookies, site permissions and browsing-data controls. Use the browser's built-in protections first. Settings differ between browsers, so consult the browser's own help if an option is unclear."],
+  ["Control website permissions","Review access to your camera, microphone, location, notifications and automatic downloads. Set permissions to ask before granting access where possible. Remove permissions for websites that no longer need them. A website should not need permanent access to your microphone or location merely because you visited it."],
+  ["Understand cookies and site data","Cookies can keep you signed in, remember preferences or support tracking. Blocking all cookies may disrupt logins and shopping baskets. Consider restricting third-party cookies and clearing site data selectively. Understand that clearing cookies may sign you out and remove saved preferences."],
+  ["Reduce unnecessary account and profile information","When creating accounts, check which information is genuinely required. Avoid publishing personal details such as your home address, telephone number or date of birth unless necessary. Review public profile visibility and remove information you no longer want displayed."],
+  ["Review browser extensions","Extensions can sometimes read or change website information. Remove extensions you do not recognise or use. Check the publisher, purpose, permissions and update history before installing an extension. Fewer trusted extensions generally mean fewer additional parties with access to browsing activity."],
+  ["Consider DNS and network privacy carefully","DNS services translate website names into network addresses. Some providers offer filtering or encrypted DNS, but the provider may still see DNS requests. Changing DNS does not make all internet traffic private. Understand who operates the service and what information its privacy policy says it retains."],
+  ["Check your changes and maintain them","Revisit browser privacy and permission settings periodically, especially after installing extensions or major browser updates. Test frequently used websites after changing protections. If a site stops working, adjust that site's permission deliberately rather than disabling all privacy protection."]
+ ],
+ verify:"Review the browser's privacy settings, site permissions and extension list. Confirm that camera, microphone and location access are not granted unnecessarily. Check that unwanted extensions have been removed and that important websites still work. Record any settings you could not verify.",
+ caution:"Private browsing mainly limits what is saved locally after a session; it does not make you anonymous. VPNs, encrypted DNS and tracker blockers each address different parts of privacy and have their own limitations. No single setting prevents all tracking or data collection."
 },
 {
  id:"network", name:"Network security", group:"Protection",
@@ -151,25 +166,88 @@ const topics = [
  verify:"Review each setting in the router interface. Confirm that the Wi-Fi uses WPA3 or WPA2-AES, administrator access is protected, firmware support is current, unnecessary remote access is disabled and connected devices are understood. Test guest isolation and any network separation you configure. Keep a record of checks and unresolved items.",
  caution:"Router interfaces and capabilities vary. Changing settings can disconnect devices or disrupt services. Keep a way to reconnect, understand how to restore the previous configuration, and change one setting at a time. Do not assume that a device is malicious merely because its name is unfamiliar. A successful check is not proof that the entire network is secure."
 },
+
 {
  id:"identity", name:"Digital identity protection", group:"Identity",
- summary:"Data breaches, identity theft and account exposure.",
- ready:false
+ summary:"Protect personal information, accounts and your identity from misuse.",
+ ready:true,
+ intro:"Your digital identity is the collection of information and accounts that represent you online. It can include your name, contact details, photographs, financial information, account history and information used to prove who you are.",
+ why:"Criminals may misuse stolen personal information to impersonate someone, take over accounts, attempt financial fraud or trick other people. Reducing unnecessary exposure and securing important accounts makes misuse harder, although no individual can prevent every data breach.",
+ steps:[
+  ["Identify your important digital accounts","Make a private list of important accounts, starting with your main email, banking, shopping, government and mobile-provider accounts. Email deserves particular attention because it is often used to reset passwords elsewhere. Do not put passwords or recovery codes in an ordinary unprotected list."],
+  ["Protect the accounts that control recovery","Use unique passwords and strong authentication on your main email and other important accounts. Review recovery email addresses, telephone numbers and trusted devices. If someone controls your email or phone account, they may be able to interfere with other account recovery processes."],
+  ["Reduce personal information exposed publicly","Review social media profiles, public directories and old accounts. Remove information that is not needed, such as unnecessary contact details or personal history. Be cautious about publishing birthdays, family details, travel plans and information that could help someone answer account security questions."],
+  ["Recognise impersonation and social engineering","Be suspicious of unexpected requests for money, account codes, identity documents or urgent action. A caller, message or email can claim to represent a bank, delivery company or government organisation. End the contact and use contact details from a source you already trust to check the claim."],
+  ["Review financial and mobile-account safeguards","Check that banks and payment providers have current contact details and appropriate account alerts. Ask your mobile provider what protections are available against unauthorised SIM replacement or account changes. Never disclose one-time login codes to someone who contacts you unexpectedly."],
+  ["Respond properly to a data breach","If a service reports that your information was exposed, establish what information was involved using the service's genuine website or contact channel. Change the affected password and any reused passwords, revoke unfamiliar sessions and enable stronger authentication. Be especially alert to follow-up phishing messages."],
+  ["Check for signs of identity misuse","Look for unexpected account-opening messages, password-reset notices, financial activity, bills or correspondence. Contact the relevant organisation through its official channel if something is unfamiliar. Keep records of dates, messages and reference numbers when reporting suspected misuse."],
+  ["Prepare a safe response plan","Keep a private record of how to contact important providers and what recovery steps they offer. Store identity documents and recovery information securely. In the UK, use the appropriate official reporting route for suspected fraud or identity misuse; do not rely on contact details supplied in a suspicious message."]
+ ],
+ verify:"Check the security and recovery settings of your most important accounts. Review public profile information, financial alerts and mobile-provider protections. Confirm that you know how to contact important providers through genuine channels and where to report suspected misuse.",
+ caution:"You cannot guarantee that personal information will never be exposed. Do not upload identity documents to unfamiliar websites or send copies in response to unsolicited messages. A breach notification does not automatically mean identity fraud has occurred, but it should prompt proportionate checks."
 },
+
 {
  id:"assessment", name:"Security assessment", group:"Assessment",
- summary:"System checks, permissions, vulnerabilities and file integrity.",
- ready:false
+ summary:"Review device protection, software, accounts, settings and backup readiness.",
+ ready:true,
+ intro:"A security assessment is a structured review of a computer, phone or home network. It gathers evidence about selected protections and identifies gaps that may need attention. It is not a magic scan that can certify a device as completely secure.",
+ why:"People often assume that a device is protected because it has antivirus software or a firewall. A review checks several separate areas, including updates, accounts, encryption, permissions, network settings and backups. It also helps distinguish confirmed problems from things that have not been checked.",
+ steps:[
+  ["Define what you are assessing","Start with one device or network that you own or are authorised to examine. Record its type, operating system, version and purpose. Decide what you want to establish, such as whether updates are installed, storage is encrypted or a firewall is active. Do not scan systems without permission."],
+  ["Check operating-system updates","Use the operating system's built-in update facility. Check whether security updates are available and whether the device is still supported. Record the date of the last successful update. An old device that no longer receives security fixes may need a replacement plan."],
+  ["Review users and account privileges","List the accounts on the device and identify which have administrator privileges. Use an ordinary account for everyday work where practical. Remove accounts that are no longer needed only after confirming they are not used by another person or service. Never delete an account simply because its name is unfamiliar."],
+  ["Check basic protection settings","Review firewall status, device encryption, screen locking and available malware protection. Use the operating system's own settings to establish what is enabled. Record unavailable or unclear results as unknown rather than assuming that the protection is active."],
+  ["Review installed applications and permissions","Look at installed software and browser extensions. Identify applications that are no longer needed, unsupported or from an uncertain source. Check permissions and remove unwanted software through its normal uninstaller. Do not delete unfamiliar system components without identifying them first."],
+  ["Review network and router protection","Check the router's administrator password, Wi-Fi encryption, firmware support and remote administration settings. Review connected devices carefully. If you use a network scanner, understand what it does and scan only networks you own or have permission to assess."],
+  ["Check backup and recovery readiness","Identify where important data is backed up, whether the backup is separate from the main device and whether it is protected. Restore a small sample to a separate location. A backup that has never been tested should be recorded as unverified."],
+  ["Record findings and prioritise action","Create a simple record with the item checked, evidence, result and next action. Use clear categories such as confirmed, needs attention, not checked and not applicable. Address serious problems first. Do not turn an unknown result into a pass merely to complete the assessment."],
+  ["Repeat the assessment after important changes","Review again after major operating-system updates, new software, router changes or suspected security incidents. Keep previous records so that you can see what changed. Reassess unresolved items rather than assuming that an old result remains valid."]
+ ],
+ verify:"You should have a dated record showing the device assessed, checks performed, evidence observed, unresolved questions and planned actions. Confirm that at least one backup restoration has been tested. A completed assessment means the review was performed, not that every possible weakness has been found.",
+ caution:"A basic assessment cannot detect every vulnerability, malicious program or compromise. Do not run unfamiliar scripts or aggressive scanning tools just to produce a score. Only assess systems you own or have explicit permission to examine. Keep sensitive system reports private because they may reveal useful information about your devices."
 },
+
 {
  id:"incident", name:"Incident response", group:"Continuity",
- summary:"What to do when an account or device may be compromised.",
- ready:false
+ summary:"Practical first steps when an account, device or personal information may be compromised.",
+ ready:true,
+ intro:"A security incident is an event that may affect the confidentiality, integrity or availability of your information. Examples include a stolen password, suspicious account activity, malware, a lost device or unauthorised access to a home network.",
+ why:"The first actions can affect how much damage occurs and whether useful evidence is preserved. A calm, ordered response helps prevent further access, protects other accounts and avoids destructive actions that make investigation or recovery harder.",
+ steps:[
+  ["Recognise and record what happened","Write down what you noticed, when it happened, which device or account was involved and any messages or warnings displayed. Preserve relevant emails, screenshots and reference numbers where safe. Do not click links or call numbers contained in a suspicious warning to investigate it."],
+  ["Use a trusted device for account recovery","If an account may be compromised, use a different device that you believe is safe. Visit the service through its known official address or application. Change the affected password to a unique one, enable strong authentication and review recovery details. If you cannot regain access, use the provider's official account-recovery process."],
+  ["End unauthorised access","Review active sessions, signed-in devices, connected applications and app passwords. Sign out sessions you do not recognise and revoke access you cannot justify. Check email forwarding rules and recovery methods. Be careful not to remove a legitimate device or access method that you still need."],
+  ["Protect financial accounts immediately","If banking, payment cards or financial information may be involved, contact the bank or payment provider using the number on the card or its genuine official website. Explain what happened and follow its instructions about freezing cards, stopping payments or securing access. Do not delay reporting suspected unauthorised transactions."],
+  ["Isolate a device if malware or intrusion is suspected","If a computer appears infected or is behaving suspiciously, disconnect it from Wi-Fi and wired networks to reduce further communication. Do not use it to log into important accounts. Avoid plugging backup drives into it. If the device belongs to an employer or organisation, follow its incident procedure and contact its IT/security team."],
+  ["Avoid destroying evidence or making rushed changes","Do not immediately wipe, reinstall or factory-reset a device if you may need to establish what happened. Do not run random cleanup tools or follow instructions from unsolicited helpers. Preserve useful records and seek qualified assistance if important data, financial accounts or work systems are involved."],
+  ["Recover from a known-safe state","Use trusted recovery media or official vendor procedures where necessary. Reinstalling or resetting may be appropriate after the situation is understood, but first consider data preservation, recovery keys and backups. Restore files selectively from a backup known to pre-date the incident; do not blindly restore everything."],
+  ["Check other accounts and devices","If a password was reused, change it anywhere else it was used, starting with important accounts. Review email, financial, shopping and mobile-provider accounts for unfamiliar activity. Warn affected contacts if your account was used to send fraudulent messages."],
+  ["Report the incident and document recovery","Contact relevant providers, your organisation or the appropriate official reporting service. Keep a record of who you contacted, when, what they advised and any reference numbers. Once access is restored, update passwords, authentication and backups, then review how the incident occurred."]
+ ],
+ verify:"Confirm that affected accounts are under your control, recovery details are correct, unfamiliar sessions and access grants have been removed, and financial providers have been contacted where necessary. For a device incident, establish that the device is safe to use before entering sensitive credentials. Keep a written record of remaining risks.",
+ caution:"Do not assume that a password change alone removes malware or ends every unauthorised session. Do not pay or communicate with extortionists without obtaining appropriate advice. Serious financial loss, identity misuse, ransomware, threats or work-system incidents may require specialist or official assistance. Recovery is not complete until access and backups have been checked."
 },
+
 {
  id:"advanced", name:"Advanced security", group:"Specialist",
- summary:"Forensics, specialist diagnostics and technical investigation.",
- ready:false
+ summary:"Deeper security design, threat modelling, system hardening and controlled technical investigation.",
+ ready:true,
+ intro:"Advanced security brings together several layers of protection rather than relying on one product or setting. It includes understanding threats, reducing unnecessary privileges, managing keys, separating systems, monitoring changes and testing recovery. These subjects require more technical knowledge and careful preparation.",
+ why:"As the amount and importance of information increases, basic settings may not be enough. A structured design helps identify what needs protecting, who or what could threaten it, which controls are appropriate and how to detect or recover from failure. Complexity itself creates risk if controls cannot be maintained.",
+ steps:[
+  ["Define the assets and threats","List the information, devices and services that matter. Consider realistic threats such as theft, account compromise, malicious software, accidental deletion and unauthorised network access. Decide what the likely impact would be. A threat model is a practical prioritisation exercise, not a prediction of every possible attack."],
+  ["Apply least privilege","Give user accounts, applications and services only the access they need. Avoid using an administrator account for ordinary tasks. Review application permissions and remove unnecessary services. Before changing system services or permissions, understand what depends on them and how to reverse the change."],
+  ["Strengthen authentication and key management","Use unique credentials and phishing-resistant authentication where supported. Understand the difference between passwords, recovery codes, encryption keys and authentication tokens. Keep recovery material separate from the data it protects, with an appropriate backup. Never invent your own cryptographic algorithms."],
+  ["Plan layered device and network protection","Use supported operating systems, timely security updates, firewall rules and appropriate device encryption. Separate less-trusted devices from important systems where practical. Document network changes and test that necessary services still work. Segmentation reduces some risks but does not make devices trustworthy by itself."],
+  ["Understand logs and monitoring","Learn which operating-system, application and router logs are available and what they record. Logs can help identify unexpected changes or access, but they may be incomplete and can contain sensitive information. Protect log files, limit retention to a useful period and avoid treating an absence of alerts as proof that nothing happened."],
+  ["Use technical diagnostic tools responsibly","Choose tools for a clearly defined purpose. Understand their permissions, data collection, licence, source and possible effect before use. Test unfamiliar tools in a disposable virtual machine or isolated test environment where practical. Only examine systems and traffic you own or are authorised to assess."],
+  ["Protect backups and recovery keys","Maintain independent backups and test restoration. Protect backup media from routine access and ransomware. Keep encryption recovery keys accessible through a separate, secure recovery plan. A backup that depends on a key stored only on the failed device may be unusable."],
+  ["Test changes in a controlled way","Make one change at a time, record the previous setting and define how you will check the result. Use non-production or test equipment for unfamiliar configurations. Avoid applying copied commands or scripts unless you understand what they do, what privileges they require and how to undo them."],
+  ["Maintain the security design","Review software support, updates, accounts, access permissions, network rules and backup tests periodically. Remove controls that are no longer useful and replace unsupported components. Keep a short record of decisions and unresolved risks so the system remains understandable and maintainable."]
+ ],
+ verify:"Maintain a documented threat assessment, account and privilege review, network and device configuration record, tool inventory, and tested recovery procedure. Verify important controls through direct evidence. Record limitations and unresolved risks rather than assigning an unsupported claim that the system is secure.",
+ caution:"Advanced tools can disrupt systems, expose private information or create new vulnerabilities when misconfigured. Do not perform penetration tests, vulnerability scans or traffic interception against systems without explicit authorisation. Use isolated test environments for learning. Strong security depends on sound design and maintenance, not the number of tools installed."
 }
 ];
 
