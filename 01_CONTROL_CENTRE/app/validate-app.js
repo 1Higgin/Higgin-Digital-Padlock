@@ -116,7 +116,8 @@ for (const topic of topics) {
       topic.steps.forEach((step, index) => {
         if (
           !Array.isArray(step) ||
-          step.length !== 2 ||
+          step.length < 2 ||
+          step.length > 2 ||
           step.some(value => typeof value !== "string" || !value.trim())
         ) {
           fail(topic.id + ": invalid checklist entry at step " + (index + 1));
@@ -124,6 +125,59 @@ for (const topic of topics) {
       });
     }
   }
+}
+
+
+// Validate the separate expandable lesson catalogue.
+try {
+  const lessonCode = extractValue("const stepLessons =", "{", "}");
+  const stepLessons = vm.runInNewContext("(" + lessonCode + ")", {}, {timeout: 1000});
+
+  if (!stepLessons || typeof stepLessons !== "object" || Array.isArray(stepLessons)) {
+    fail("Step lesson catalogue must be an object.");
+  } else {
+    pass("Step lesson catalogue can be read.");
+
+    for (const [topicId, entries] of Object.entries(stepLessons)) {
+      const topic = topics.find(item => item.id === topicId);
+
+      if (!topic) {
+        fail("Lessons reference unknown topic: " + topicId);
+        continue;
+      }
+
+      if (!Array.isArray(entries)) {
+        fail(topicId + ": lesson entries must be an array.");
+        continue;
+      }
+
+      if (entries.length !== topic.steps.length) {
+        fail(topicId + ": lesson count does not match checklist step count.");
+      }
+
+      entries.forEach((lesson, index) => {
+        if (!lesson || typeof lesson !== "object" || Array.isArray(lesson)) {
+          fail(topicId + ": invalid lesson at step " + (index + 1));
+          return;
+        }
+
+        for (const field of ["what", "why", "check", "caution"]) {
+          if (typeof lesson[field] !== "string" || !lesson[field].trim()) {
+            fail(topicId + ": lesson " + (index + 1) + " missing " + field);
+          }
+        }
+
+        if (!Array.isArray(lesson.how) || lesson.how.length < 2 ||
+            lesson.how.some(item => typeof item !== "string" || !item.trim())) {
+          fail(topicId + ": lesson " + (index + 1) + " has incomplete practical instructions.");
+        }
+      });
+
+      pass(topicId + ": " + entries.length + " structured lessons checked.");
+    }
+  }
+} catch (error) {
+  fail("Cannot validate step lesson catalogue: " + error.message);
 }
 
 pass("Checked " + topics.length + " topic definitions.");

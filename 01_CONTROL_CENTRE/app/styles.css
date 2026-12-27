@@ -589,3 +589,120 @@ footer {
   .dashboard-bottom { padding: 20px; }
   .progress-track { width: 100%; }
 }
+
+
+/* Expandable step lessons */
+.step-action { display:flex; align-items:flex-start; gap:14px; padding:18px; }
+.step-row { display:block; }
+.step-learning { margin:0 18px 12px 50px; }
+.step-learning summary {
+  display:inline-block;
+  color:#58cffa;
+  cursor:pointer;
+  padding:5px 0;
+  font-weight:650;
+}
+.step-learning summary:hover { color:#fff; }
+.lesson-content {
+  max-width:780px;
+  padding:12px 0 10px;
+  color:#c0cde0;
+  line-height:1.65;
+}
+.lesson-content h3 {
+  margin:18px 0 5px;
+  color:#eaf3ff;
+  font-size:1rem;
+}
+.lesson-content p { margin:5px 0 12px; }
+.lesson-content ol { padding-left:22px; }
+.lesson-content li {
+  margin:8px 0;
+  padding:0;
+  border:0;
+  background:none;
+  line-height:1.6;
+}
+.lesson-read {
+  margin-top:12px;
+  padding:5px 0;
+  border:0;
+  background:none;
+  color:#63dfb1;
+  font:inherit;
+  cursor:pointer;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.step-verified {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin:0 18px 15px 50px;
+  color:#8fa5c2;
+  font-size:.88rem;
+  cursor:pointer;
+}
+.step-verified input { accent-color:#45d6a1; }
+.lesson-pending {
+  margin:0 18px 12px 50px;
+  color:#788ba8;
+  font-size:.84rem;
+}
+@media (max-width:600px) {
+ .step-learning { margin-left:18px; }
+ .step-verified,.lesson-pending { margin-left:18px; }
+ .step-action { padding:15px; }
+}
+
+/* Dashboard cards: full-width heading above artwork and description */
+.topic-card {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.topic-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+.topic-heading a {
+  display: block;
+  min-width: 0;
+  color: #f1f6ff;
+  text-decoration: none;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+.topic-heading a:hover {
+  color: var(--accent);
+}
+
+.topic-body {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.topic-body .topic-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.topic-body .topic-copy p {
+  margin: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.topic-heading .topic-arrow {
+  flex: 0 0 auto;
+}
