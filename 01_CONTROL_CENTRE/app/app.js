@@ -258,7 +258,7 @@ const stepLessons = {
    what: "A password manager is an application that stores login details in an encrypted database or protected online vault. It can generate a different password for every account, so you do not have to memorise them all.",
    why: "Reusing passwords creates a chain reaction. If one website is breached, attackers may try the same password on your email, banking and other accounts.",
    how: [
-    "Compare password managers before choosing one. KeePassXC stores an encrypted database locally; Bitwarden offers a hosted vault and self-hosting options. Their operating models and recovery arrangements differ.",
+    "Compare password managers before choosing one. KeePassXC stores an encrypted database locally; Bitwarden offers a hosted vault and self-hosting options. Their operating models and recovery arrangements differ. Check how each protects access to the vault, what recovery options exist, and whether you can securely export your credentials if you need to change managers.",
     "Check that the project is genuine, actively maintained and available for your operating system. Use the developer's official website or your operating system's trusted software repository.",
     "Read the licence and understand where the database or vault is stored. Consider whether you need access on multiple devices and how you would recover access if one device failed.",
     "Do not import all your passwords until you have tested the manager with a non-critical account."
@@ -295,12 +295,12 @@ const stepLessons = {
    why: "A breach at one service should not give an attacker the password needed to enter another service.",
    how: [
     "Use the password manager's built-in generator rather than inventing predictable variations of an old password.",
-    "Use the length and character requirements accepted by the website. Longer randomly generated passwords are generally preferable to short, complicated-looking patterns.",
+    "Prefer a long, randomly generated password. Current NIST guidance requires at least 15 characters for a password used alone, while allowing a minimum of eight when it is used as part of multi-factor authentication. Choose the longest length the website supports.",
     "Save the generated password directly into the correct manager entry and update the password on the genuine website.",
     "Prioritise your main email, financial accounts and accounts that can reset other passwords."
    ],
    check: "The account accepts the new password, and the manager contains the correct entry. Confirm that the same password is not being used for another account.",
-   caution: "Never paste real passwords into this development project, a chat, an ordinary document or an untrusted website. Some websites impose poor password limits; use the strongest option they genuinely support."
+   caution: "Never paste real passwords into this development project, a chat, an ordinary document or an untrusted website. Websites should not require arbitrary mixtures of uppercase letters, numbers and symbols. Length and randomness matter more than predictable complexity tricks. Routine password changes are unnecessary when a password remains secure; change it promptly if it is compromised, exposed or suspected of being stolen."
   },
   {
    what: "The manager itself needs protection. Its master password unlocks access to the stored credentials, while backups protect against loss or damage to the database.",
@@ -330,7 +330,7 @@ const stepLessons = {
    caution: "Some accounts offer methods that are more resistant to phishing than others. Availability varies by service and device."
   },
   {
-   what: "Authentication methods have different security properties. Passkeys and hardware security keys use cryptographic methods designed to resist fake sign-in websites. Authenticator apps generate short-lived codes. SMS codes are generally more exposed to interception and telephone-number takeover.",
+   what: "Authentication methods have different security properties. A passkey is a phishing-resistant FIDO credential that can replace a password and provide passwordless sign-in; it is not simply another second factor. A FIDO2 security key can support passwordless sign-in or, where the service allows, act as a second factor. Authenticator apps generate short-lived codes, but these can still be captured by phishing. SMS codes face additional risks including interception and telephone-number takeover.",
    why: "Choosing a method that suits the account and your ability to recover access is better than enabling a method you cannot maintain or replace.",
    how: [
     "Prefer a passkey or FIDO2 security key where the account supports it and you can keep a safe recovery route.",
@@ -339,14 +339,14 @@ const stepLessons = {
     "Check whether the method works on your Linux, Windows or Android devices before depending on it."
    ],
    check: "You know which method is active, which device or key it uses, and what you would do if that device or key were lost.",
-   caution: "A passkey synchronised through an account has different recovery dependencies from a separate hardware security key. Understand those dependencies before choosing."
+   caution: "A passkey synchronised through an account has different recovery dependencies from a separate hardware security key. Understand those dependencies before choosing. If an account sends an unexpected sign-in approval request, deny it. Never approve a request you did not initiate."
   },
   {
    what: "Recovery is the process of regaining access when the normal sign-in method is lost, damaged or unavailable. It may involve backup codes, another registered key, a trusted device or the service provider's account-recovery process.",
    why: "Enabling strong authentication without planning for loss can lock the legitimate account holder out.",
    how: [
     "Read the provider's recovery instructions before enabling the new method.",
-    "Check whether you can register a second security key or another supported sign-in method.",
+    "If you use a hardware security key, register a spare key as well where the service permits it. Store the spare separately in a secure location. Also check whether another supported sign-in method is available.",
     "Generate recovery codes if offered. Store them somewhere secure and separate from the device used for normal sign-in.",
     "Confirm that your recovery email address and telephone number are current and protected.",
     "Do not remove your existing sign-in method until the new method and recovery route have both been tested."
@@ -426,7 +426,7 @@ const stepLessons = {
     "how": [
       "Open the provider's genuine account security settings and locate recovery information.",
       "Check every recovery email address and telephone number. Remove entries you do not recognise.",
-      "Make sure each recovery account has its own strong password and additional authentication.",
+      "Make sure each recovery account has its own strong password and additional authentication. Protect recovery accounts to at least the same standard as your main mailbox, because access to them may allow someone to reset your password.",
       "Review backup codes or other recovery options. Store them securely and separately from the device used for normal sign-in.",
       "If you change a recovery method, follow the provider's confirmation process and check that the new route is available."
     ],
@@ -464,8 +464,8 @@ const stepLessons = {
     "why": "A message can look convincing while its link leads to a fake sign-in page or its attachment contains harmful content.",
     "how": [
       "Pause when a message creates urgency, threatens account closure, requests payment or asks for a password or sign-in code.",
-      "Check the complete sender address, not just the displayed name. Remember that sender details can also be forged.",
-      "Do not use an unexpected sign-in link. Open the service through a saved bookmark, its official app or an address you type yourself.",
+      "Check the full sender address, but do not treat it as proof of identity. Addresses and display names can be spoofed, and genuine accounts can be compromised. Verify unusual requests through a separate, previously known contact method.",
+      "Do not use an unexpected sign-in link. Open the service through a saved bookmark, its official app or an address you type yourself. Treat QR codes in unexpected messages with the same caution: scan only when you have independently verified where they lead, and inspect the destination before entering information.",
       "Treat unexpected attachments as untrusted. Confirm with the sender through a separate known contact method before opening them.",
       "Report or mark suspicious messages using the provider's reporting facility, then delete them if appropriate."
     ],
@@ -519,7 +519,7 @@ const stepLessons = {
     "how": [
       "Check the device's encryption status in its operating-system security settings. Do not assume encryption is enabled merely because a password is required at login.",
       "On Windows, check Device Encryption or BitLocker availability and status. Editions and hardware support differ.",
-      "On Linux Mint, check whether full-disk encryption was selected during installation. If unsure, seek help interpreting the disk and encryption layout before changing it.",
+      "On Linux Mint, full-disk encryption is commonly implemented using LUKS. Check the disk layout using the system disk utility or obtain knowledgeable help interpreting it. Do not assume that an encrypted home folder or individual encrypted files means the entire disk is encrypted. Do not change partitions or encryption settings merely to investigate.",
       "On Android, consult the device's security settings and manufacturer documentation for encryption status.",
       "Find out how recovery keys or recovery credentials are stored. Keep recovery information somewhere safe and separate from the device."
     ],
@@ -544,7 +544,7 @@ const stepLessons = {
     "why": "Removing unnecessary software and limiting permissions reduces the amount of access available if an application is compromised or misused.",
     "how": [
       "Review the installed application list and identify programs you no longer use or cannot identify.",
-      "On Linux Mint, prefer the distribution's Software Manager and trusted package repositories. Review permissions and avoid running unknown programs with administrator privileges.",
+      "On Linux Mint, prefer Software Manager and trusted package repositories. Linux does not provide one universal permissions dashboard for every application. Flatpak applications have sandbox permissions, while traditional packages use different system access controls. Do not grant administrator privileges to software unless you understand why they are required.",
       "On Windows, prefer Microsoft Store or the genuine software developer's website. Review app permissions in Settings and uninstall software you do not need.",
       "On Android, review app permissions in Settings, especially camera, microphone, location, contacts and accessibility access. Restrict permissions that are not needed.",
       "Check that applications still receive updates. Remove unwanted browser extensions and applications, and restart the device if an uninstall requests it."
