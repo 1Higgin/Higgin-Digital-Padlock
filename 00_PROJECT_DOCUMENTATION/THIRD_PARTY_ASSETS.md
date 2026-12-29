@@ -2,6 +2,7 @@
 
 **Project:** HIGGIN DIGITAL PADLOCK
 **Record created:** 29 December 2026
+**Last reviewed:** 29 December 2026 (documentation and asset-presence review; not an independent legal or provenance audit).
 
 This document records externally sourced visual assets used by the
 Control Centre. It distinguishes copyright licensing from trademark
@@ -13,8 +14,10 @@ permission to use its logo.
 **Local file:**
 `01_CONTROL_CENTRE/app/assets/tool-icons/firefox.svg`
 
-**Source:**
+**Source recorded by the project:**
 https://raw.githubusercontent.com/mozilla-firefox/firefox/main/browser/branding/official/content/about-logo.svg
+
+The local SVG and release-staging copy were verified as byte-for-byte identical using SHA-256. The local file was not independently compared against the upstream source during this review. Its original provenance and compliance with all trademark conditions have therefore not been independently established.
 
 **Owner:** Mozilla.
 
@@ -73,12 +76,11 @@ HIGGIN DIGITAL PADLOCK.
 
 ## 4. Original project artwork
 
-The remaining category icons in:
+The remaining files in:
 
 `01_CONTROL_CENTRE/app/assets/tool-icons/`
 
-are original generic category illustrations created for this project.
-They are not represented as official logos of the software vendors.
+are used as generic category illustrations, not as official software-vendor logos. Their individual authorship, creation history and licensing have not been independently verified during this review.
 
 ## 5. Rules for adding further third-party logos
 

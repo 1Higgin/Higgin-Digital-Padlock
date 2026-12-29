@@ -18,7 +18,7 @@ This document records agreed design decisions. Proposed features are not automat
 | D012 | Verify transferred files using checksums | Agreed |
 | D013 | No changes to existing password databases without explicit approval | Agreed |
 | D014 | No real secrets or sensitive personal data in Git | Agreed |
-| D015 | Private development repository initially; review before publication | Proposed workflow |
+| D015 | Development began in a private repository; the public version 1.0.0 release is hosted in the existing project repository | Implemented |
 
 ## Decisions still open
 
@@ -28,7 +28,6 @@ This document records agreed design decisions. Proposed features are not automat
 - Encrypted-container solution.
 - Backup format and recovery process.
 - Windows packaging method.
-- Whether a separate public release repository will be created.
 
 ## Change control
 

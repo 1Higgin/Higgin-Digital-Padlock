@@ -1,7 +1,9 @@
 # HIGGIN DIGITAL PADLOCK
 ## Linux and Windows Compatibility Specification
 
-Status: Proposed
+Status: Proposed compatibility specification for the broader portable security toolkit. Linux Mint is the primary development environment; Windows compatibility remains unverified.
+
+This specification concerns the proposed broader USB toolkit. It does not certify the compatibility of the separately released version 1.0.0 PWA.
 
 ## 1. Objective
 
@@ -20,7 +22,7 @@ The application must identify platform-specific capabilities and limitations hon
 
 ### Windows
 - Secondary development and testing platform.
-- Evaluate supported Windows versions before release.
+- Identify supported Windows versions and complete compatibility testing before any broader-toolkit release.
 - Identify installation and administrator requirements.
 - Document differences in application behaviour.
 
@@ -110,9 +112,9 @@ The application must distinguish:
 
 Never describe an untested feature as compatible.
 
-## 10. Release requirements
+## 10. Future broader-toolkit release requirements
 
-Before release:
+Before any future broader-toolkit release:
 - Complete Linux testing.
 - Complete Windows testing.
 - Document known limitations.

@@ -1,7 +1,9 @@
 # HIGGIN DIGITAL PADLOCK
 ## System Architecture
 
-**Status:** Proposed architecture – not implemented.
+**Status:** Proposed architecture for the broader portable security toolkit. Not implemented. The separately scoped version 1.0.0 PWA has been released.
+
+This document describes the proposed USB-based toolkit and its operating-system integrations. It does not describe the implementation architecture of the released educational PWA.
 
 ## 1. Architecture objectives
 

@@ -1,7 +1,9 @@
 # HIGGIN DIGITAL PADLOCK
 ## Development Roadmap
 
-Status: Proposed
+Status: Active — version 1.0.0 of the PWA released on 29 December 2026. The broader portable security-toolkit roadmap remains proposed and incomplete.
+
+The published PWA is a defined first release, not evidence that every feature in this original roadmap has been implemented or tested.
 
 ## 1. Development principles
 
@@ -14,7 +16,7 @@ Status: Proposed
 - Do not modify existing personal security databases.
 - Do not introduce unapproved installations or system changes.
 - Verify backups and project integrity.
-- Do not proceed to release until security and recovery testing is complete.
+- Do not describe the broader toolkit as complete or production-ready until its relevant security, compatibility, backup and recovery testing has been completed.
 
 ## 2. Development stages
 
@@ -81,7 +83,7 @@ Status: Proposed
 - Identify administrator restrictions.
 - Test shared data and encrypted storage interoperability.
 
-### Stage 9 - Testing and release preparation
+### Stage 9 - Broader toolkit validation and release (not completed)
 - Complete Linux and Windows testing.
 - Test offline operation.
 - Conduct security and privacy reviews.

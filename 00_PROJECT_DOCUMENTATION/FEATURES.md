@@ -1,9 +1,9 @@
 # HIGGIN DIGITAL PADLOCK
 ## Feature Catalogue
 
-**Status:** Proposed features – not yet implemented.
+**Status:** Proposed feature catalogue for the broader portable security toolkit.
 
-This catalogue defines the intended functional scope. Inclusion here does not mean a feature is operational or that a particular application has been selected.
+This catalogue defines the intended functional scope of the broader portable security toolkit. The Security Knowledge Centre has been partially delivered through the version 1.0.0 PWA. Other capabilities remain proposals unless separately documented as implemented. Inclusion here does not mean a feature is operational or that a particular application has been selected.
 
 ## 1. Password & Identity Vault
 

@@ -1,7 +1,9 @@
 # HIGGIN DIGITAL PADLOCK
 ## Product Specification
 
-**Status:** Design specification – implementation not yet started.
+**Status:** Proposed specification for the broader portable security toolkit. The version 1.0.0 educational PWA has been released separately; the toolkit specified here has not yet been implemented.
+
+This specification concerns the proposed broader USB-based toolkit, not the released educational PWA. Its Linux, Windows, USB, encryption and recovery requirements describe future development objectives.
 
 ## 1. Product definition
 
@@ -72,7 +74,9 @@ A hostile or infected computer may capture keystrokes, screen contents, clipboar
 
 Portable applications may still require installation, administrator privileges, drivers or operating-system support.
 
-## 9. Release conditions
+## 9. Future broader-toolkit release conditions
+
+The following conditions apply to any future public release of the broader portable security toolkit. They do not describe the already published version 1.0.0 educational PWA.
 
 No public release until:
 

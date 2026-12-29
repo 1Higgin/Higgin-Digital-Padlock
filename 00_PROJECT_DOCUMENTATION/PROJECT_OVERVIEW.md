@@ -2,9 +2,11 @@
 
 ## 1. What is HIGGIN DIGITAL PADLOCK?
 
-HIGGIN DIGITAL PADLOCK is a portable personal digital security and privacy control centre. It is intended to provide one organised interface for managing selected security tools, reviewing device security, protecting files, checking privacy settings and preparing for recovery situations.
+HIGGIN DIGITAL PADLOCK is a broader project focused on portable personal digital security and privacy. Its longer-term aim is to provide an organised interface for selected security tools, device-security checks, file protection, privacy settings and recovery preparation.
 
-It is initially intended for personal use, with the possibility of a carefully reviewed public release later.
+The first public release, version 1.0.0, was published on 29 December 2026 as an installable Progressive Web App (PWA).
+
+The released application is a security learning and information centre. It contains 13 security topics, 101 lessons and a Security Tools Library with 39 entries across 11 categories. It provides learning material, tool information and local learning-progress tracking. It does not itself perform the security operations described by every listed tool.
 
 ## 2. The problem it addresses
 

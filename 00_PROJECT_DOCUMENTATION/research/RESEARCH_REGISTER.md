@@ -1,7 +1,9 @@
 # HIGGIN DIGITAL PADLOCK
 ## Software Research Register
 
-Status: Research pending
+Status: Ongoing — this register records candidate software for possible future integration into the broader portable security toolkit.
+
+The published version 1.0.0 PWA does not implement all the integrations listed here. A candidate's appearance in this register does not mean that it has been fully researched, tested, selected or approved.
 
 ## 1. Purpose
 
@@ -155,6 +157,6 @@ Selection status must be one of:
 - Do not silently install or update components.
 - Verify downloads using trusted checksums or signatures.
 - Record reasons for selection or rejection.
-- Reassess security and maintenance before release.
+- Reassess security, maintenance and compatibility before any future integration or distribution.
 
 Research findings must be documented before integration decisions are made.

@@ -1,7 +1,7 @@
 # HIGGIN DIGITAL PADLOCK
 ## User Interface Design Specification
 
-Status: Proposed design
+Status: Proposed interface specification for the broader portable security toolkit. The version 1.0.0 PWA has a separate implemented interface.
 
 ## 1. Design principles
 
@@ -16,9 +16,21 @@ Status: Proposed design
 - Maintain consistent behaviour across Linux and Windows.
 - Do not hide important limitations or unavailable features.
 
-## 2. Main navigation
+## 2. Navigation
 
-The application will have ten main divisions:
+### Released PWA v1.0.0 navigation
+
+The released version 1.0.0 PWA uses five main navigation areas:
+
+- Dashboard
+- Learn
+- Protect
+- Tools
+- Recover
+
+### Proposed broader-toolkit navigation
+
+The broader portable security toolkit is proposed to have ten main divisions:
 
 IDENTITY
 - Password & Identity Vault

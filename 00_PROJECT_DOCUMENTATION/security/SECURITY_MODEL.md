@@ -1,7 +1,9 @@
 # HIGGIN DIGITAL PADLOCK
 ## Security Model
 
-**Status:** Proposed security requirements – not implemented.
+**Status:** Proposed security requirements for the broader portable security toolkit. These are not implemented as a complete operational security system.
+
+**Scope:** The separately released PWA v1.0.0 provides security education and tool guidance. This document describes intended requirements for the broader toolkit, not verified security properties of the released PWA.
 
 ## 1. Security objective
 
