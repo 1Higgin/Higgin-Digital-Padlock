@@ -1,0 +1,65 @@
+name: Deploy Digital Padlock
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble clean website
+        run: |
+          mkdir -p _site/app/assets/artwork
+          mkdir -p _site/app/assets/tool-icons
+          mkdir -p _site/SECURITY_TOOLS_LIBRARY
+
+          cp 01_CONTROL_CENTRE/app/index.html _site/app/
+          cp 01_CONTROL_CENTRE/app/app.js _site/app/
+          cp 01_CONTROL_CENTRE/app/styles.css _site/app/
+          cp 01_CONTROL_CENTRE/app/icon-192.png _site/app/
+          cp 01_CONTROL_CENTRE/app/icon-512.png _site/app/
+          cp 01_CONTROL_CENTRE/app/assets/padlock-icon.svg _site/app/assets/
+
+          cp 01_CONTROL_CENTRE/app/assets/artwork/*.webp _site/app/assets/artwork/
+          cp 01_CONTROL_CENTRE/app/assets/tool-icons/*.svg _site/app/assets/tool-icons/
+
+          cp 01_CONTROL_CENTRE/manifest.webmanifest _site/
+          cp 01_CONTROL_CENTRE/service-worker.js _site/
+          cp 01_CONTROL_CENTRE/SECURITY_TOOLS_LIBRARY/tools.js _site/SECURITY_TOOLS_LIBRARY/
+
+          touch _site/.nojekyll
+
+          test -f _site/app/index.html
+          test -f _site/service-worker.js
+          test -f _site/SECURITY_TOOLS_LIBRARY/tools.js
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4

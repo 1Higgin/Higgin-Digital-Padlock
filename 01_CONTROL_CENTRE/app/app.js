@@ -571,7 +571,7 @@ const stepLessons = {
     "what": "Security protection may include antivirus scanning, real-time monitoring, reputation checks, application controls and built-in operating-system defences. Different tools detect different threats.",
     "why": "A suitable, maintained protection system can detect or block some malicious files and activity before they cause damage.",
     "how": [
-      "On Windows, open Windows Security and inspect Virus and threat protection. Check whether Microsoft Defender or another recognised provider is active.",
+      "On Windows, open Windows Security, select Virus and threat protection, and use Manage providers to identify the active antivirus product. Open that product's own settings and confirm its real-time protection is enabled and its malware definitions or security intelligence are up to date. If Microsoft Defender is the active provider, check its settings and Protection updates in Windows Security. Do not assume Defender must be active when another antivirus product is providing protection.",
       "On Linux Mint, understand that Linux is not immune to malware. Keep the system updated, use trusted repositories and assess whether scanning is needed for your use case.",
       "On Android, open Google Play and inspect Play Protect. Check that app scanning is enabled where available.",
       "Before installing a third-party security product, verify the genuine developer, official download source, licence, update policy, privacy terms and operating-system compatibility.",
@@ -698,7 +698,7 @@ const stepLessons = {
       "Wait for confirmation that the volume has closed before disconnecting removable storage or shutting down."
     ],
     "check": "You have successfully opened the protected location, accessed a test file and closed or unmounted it correctly.",
-    "caution": "Do not unplug a drive or force-close encryption software while data is being written. This can cause data loss or filesystem damage."
+    "caution": "Do not unplug a drive or force-close encryption software while data is being written. This can cause data loss or filesystem damage. Unmounting does not automatically remove or encrypt copies applications may have created outside the container, such as temporary files, caches, thumbnails, exports or separate backups. Protect those locations separately."
   },
   {
     "what": "An encrypted backup is a separate copy of protected information that remains encrypted while stored. It must preserve both the data and the ability to recover the encryption key.",
@@ -723,7 +723,7 @@ const stepLessons = {
       "Include project databases, application data and configuration files where appropriate, not just visible documents.",
       "Identify information that can be downloaded or recreated and distinguish it from unique personal data.",
       "Record where the original information is stored and how frequently it changes.",
-      "Set a priority for the information that must be restored first after a failure."
+      "Set a priority for the information that must be restored first after a failure. Decide how much recent work you could afford to lose, then choose a backup frequency that fits: frequently changing important files may need daily or more frequent backups, while static archives may need less frequent backups. Check that the chosen schedule actually runs and reports failures."
     ],
     "check": "You have a clear list of important information and know where the original copies are stored.",
     "caution": "A backup of a shortcut or empty application folder does not necessarily contain the underlying data. Check what is actually being copied."
@@ -758,10 +758,10 @@ const stepLessons = {
     "what": "Independent copies are backups that are not all exposed to the same failure. Different devices, locations and connection arrangements can reduce shared risks.",
     "why": "A fire, theft, ransomware infection or electrical fault can destroy several copies if they are stored together or permanently connected.",
     "how": [
-      "Keep a working copy on the main device and at least one backup on separate storage.",
+      "Use the 3-2-1 principle as a starting point: keep at least three copies of important data, on at least two separate storage devices or systems, with one copy kept off-site. Keep a working copy on the main device and maintain separate backups.",
       "Where practical, maintain another copy in a different physical location or a properly protected remote destination.",
       "Disconnect an external backup drive after the backup finishes when it is not needed.",
-      "Use different accounts or access controls where appropriate so that one compromised account cannot reach every copy.",
+      "Use different accounts or access controls where appropriate so that one compromised account cannot reach every copy. Do not confuse synchronisation with backup: synchronised deletion, corruption or ransomware-encrypted files may spread to other devices. Use a backup system that retains recoverable earlier versions or snapshots. Keep at least one backup offline or immutable where practical. An immutable backup is protected against alteration or deletion for a defined period.",
       "Review the copies periodically and replace failed or outdated storage."
     ],
     "check": "You can identify at least two separate copies and explain which risks each one protects against.",
@@ -788,7 +788,7 @@ const stepLessons = {
       "Restore it to a new temporary location rather than overwriting the original.",
       "Open the restored file with the appropriate application and check that its contents are usable.",
       "If encryption is involved, confirm that the recovery password or key works.",
-      "Record the result and repeat the test periodically, especially after changing backup software or storage devices."
+      "Record the result and repeat the test periodically, especially after changing backup software or storage devices. Understand that restoring individual files is different from recovering a complete computer. Full system recovery may require a system image or operating-system recovery media, reinstalling applications, restoring configuration and user data, and checking hardware and software compatibility. Read the backup provider's recovery instructions and make sure you can access any required recovery media, passwords and encryption keys before an emergency."
     ],
     "check": "You have restored a test file to a separate location and confirmed that it opens correctly.",
     "caution": "Do not perform an experimental restore over your only original copy. For a full system recovery, follow the backup tool's documented procedure and verify that the backup is suitable for that purpose."
@@ -796,7 +796,7 @@ const stepLessons = {
 ],
 "privacy": [
   {
-    "what": "When you visit a website, the site and parts of the network infrastructure can receive information needed to deliver the service. This can include your IP address, browser details, pages requested and information you submit.",
+    "what": "When you visit a website, the site and parts of the network infrastructure can receive information needed to deliver the service. This can include your IP address, browser details, pages requested and information you submit. Websites may also combine browser and device characteristics, such as screen dimensions, language, time zone, operating system and graphics capabilities, to create a browser fingerprint that helps distinguish your browser from others.",
     "why": "Understanding what is visible helps you distinguish necessary technical information from optional tracking, profiling and data collection.",
     "how": [
       "Understand that your IP address can reveal an approximate network location and identify the internet connection being used.",
@@ -806,7 +806,7 @@ const stepLessons = {
       "Do not assume private browsing hides your activity from websites, employers, network operators or internet providers."
     ],
     "check": "You can explain the difference between information a website receives, information stored in your browser and information visible to network operators.",
-    "caution": "The exact information collected varies by site, browser and network. Avoid claims that every website can see every detail of your device."
+    "caution": "The exact information collected varies by site, browser and network. Avoid claims that every website can see every detail of your device. Fingerprinting can continue even when cookies are blocked or cleared, although browser protections can reduce some known fingerprinting techniques."
   },
   {
     "what": "Browser privacy settings control features such as tracking protection, third-party cookies, security warnings and the storage of browsing data.",
@@ -874,14 +874,15 @@ const stepLessons = {
     "caution": "A high user rating or large download count is not proof that an extension is trustworthy. An extension update can change its behaviour or permissions."
   },
   {
-    "what": "DNS translates a website name into the network address needed to connect. Some DNS services support encrypted DNS or filtering, but the DNS provider still processes the requests it receives.",
+    "what": "DNS translates a website name into the network address needed to connect. Some DNS services support encrypted DNS or filtering, but the DNS provider still processes the requests it receives. A virtual private network (VPN) creates an encrypted connection to a VPN provider or network. It can replace the public IP address seen by destination websites with the VPN server address, but only traffic routed through the VPN is covered.",
     "why": "Choosing a DNS service can affect privacy, filtering and reliability, but it does not hide all browsing activity or encrypt every part of an internet connection.",
     "how": [
       "Identify which DNS service your device or router currently uses.",
       "Understand the difference between ordinary DNS, DNS over HTTPS and DNS over TLS.",
       "Check who operates an alternative provider and read its privacy and data-retention information.",
       "Use the operating system or browser's documented settings if you decide to enable encrypted DNS.",
-      "After changing DNS, check that normal browsing and any required local network services still work."
+      "After changing DNS, check that normal browsing and any required local network services still work.",
+      "If considering a VPN, investigate who operates it, how it is funded, what connection information it collects and how it handles logging. Check which applications and traffic it actually routes, including any split-tunnelling settings. Remember that using a VPN transfers some trust to its operator, which may see your originating IP address and connection metadata. A VPN does not prevent account-based tracking, cookies, browser fingerprinting, phishing or malware. HTTPS remains important because the VPN does not replace encryption between your browser and the website."
     ],
     "check": "You know which DNS service is being used and understand what information it may receive.",
     "caution": "Encrypted DNS protects DNS requests in transit to the selected provider; it does not make all traffic anonymous. The provider may still see requests, and the website can still see the connection."
@@ -897,7 +898,7 @@ const stepLessons = {
       "If a site stops working, adjust that site's permission or exception deliberately instead of disabling all privacy protection.",
       "Keep a short record of important settings so you can restore them if the browser profile is reset."
     ],
-    "check": "You have reviewed the main privacy settings, confirmed important websites still work and recorded anything you could not verify.",
+    "check": "You have checked the actual tracking-protection and cookie settings, reviewed site permissions and extensions, and tested important websites. Where available, you have checked the browser protection dashboard or indicator to see which protections are active. If using encrypted DNS or a VPN, you have confirmed the configured provider and connection status using the relevant operating-system, browser or provider controls. You have recorded anything you could not verify.",
     "caution": "No single browser setting, VPN, DNS service or extension prevents all tracking. Treat privacy as reducing particular forms of exposure, not becoming invisible."
   }
 ],
@@ -910,7 +911,7 @@ const stepLessons = {
         "Connect to your own home network and open the router's administration interface.",
         "Find the administrator account or management-password setting. Do not confuse it with the wireless network password.",
         "Replace any default or reused password with a unique, strong password. Use the router's password-length and character requirements.",
-        "Save the change and sign in again to confirm it works. Store the new password securely."
+        "Save the change and sign in again to confirm it works. Store the new password securely. If router management is linked to a manufacturer or provider account, protect that account with multi-factor authentication where available. Do not assume the router supports MFA for its local administrator login."
       ],
       "check": "Confirm that the old default password no longer works and the new administrator password does. Check that ordinary Wi-Fi devices can still connect.",
       "caution": "Do not change unfamiliar administrator, WAN or connection settings while experimenting. Some routers supplied by internet providers have provider-managed settings. Keep the official recovery instructions available."
@@ -920,9 +921,9 @@ const stepLessons = {
       "why": "Without suitable wireless protection, nearby people may be able to connect to the network or intercept information that is not otherwise protected. Older standards such as WEP and WPA-TKIP are obsolete.",
       "how": [
         "Open the router's wireless or Wi-Fi security settings.",
-        "Find the security mode for each wireless band or network name.",
+        "Find the security mode for each wireless band or network name. Check the main, guest and IoT networks separately if they have independent security settings.",
         "Choose WPA3-Personal if all the devices that need to connect support it.",
-        "If some devices do not support WPA3, consider WPA2-Personal with AES/CCMP or a WPA2/WPA3 transition mode if the router provides one.",
+        "If some devices do not support WPA3, consider WPA2-Personal with AES/CCMP or a WPA2/WPA3 transition mode if the router provides one. Transition mode allows compatible devices to use different supported security modes; it is not the same as requiring WPA3 on every device.",
         "Avoid WEP, original WPA and WPA-TKIP. Do not select an open network for normal home use.",
         "Save the setting and reconnect your devices. Some older devices may need updated software or different network settings."
       ],
@@ -936,11 +937,11 @@ const stepLessons = {
         "Record the router's model, hardware revision and current firmware version. Similar model names can have different hardware revisions.",
         "Check the manufacturer's official support pages or your internet provider's instructions for that exact model.",
         "Look for firmware updates and the product's support status.",
-        "If the router updates automatically, find out how its update status is reported.",
+        "If the router updates automatically, find out how its update status is reported, when it last updated successfully and which firmware version is currently installed.",
         "Use only the update method recommended for that router. Do not install firmware intended for a different model or hardware revision.",
         "If the router is no longer supported, investigate a supported replacement rather than assuming that old firmware is safe."
       ],
-      "check": "Record the firmware version and the date you checked it. Confirm whether the router is supported and whether an update is available or has been installed.",
+      "check": "Record the firmware version and the date you checked it. Confirm whether the router is supported and whether an update is available or has been installed. An enabled automatic-update setting alone does not prove that the latest update has been applied.",
       "caution": "An interrupted or incorrect firmware update can make a router unusable. Do not unplug it during an update. Avoid unofficial firmware unless you understand the technical and recovery implications."
     },
     {
@@ -982,7 +983,7 @@ const stepLessons = {
         "Connect a spare or guest device to the guest network.",
         "Test whether that device can access the router's normal administration page or trusted devices on your main network, using a harmless test such as checking access to a known shared device."
       ],
-      "check": "Confirm that the guest device can reach the internet but cannot access the trusted local devices that the router is intended to isolate.",
+      "check": "Confirm that guest isolation is enabled in the router settings. Test access to a known trusted local device where possible, but remember that its own firewall may block the test. A failed connection alone does not prove that the guest network is isolated.",
       "caution": "Guest-network behaviour differs between routers. Some guest networks still allow access to local devices or other guest clients. Test the actual result rather than relying on the network name."
     },
     {
@@ -998,7 +999,7 @@ const stepLessons = {
         "Keep a record of the original settings and how to reverse the change."
       ],
       "check": "Test both the intended separation and the services that should continue to work. Confirm that a device on the less-trusted network cannot reach protected devices where isolation is intended.",
-      "caution": "A different network name is not necessarily a separate security boundary. VLAN configuration can disconnect equipment or expose networks if firewall rules are wrong. Do not copy advanced configurations without understanding them."
+      "caution": "A different network name is not necessarily a separate security boundary. VLANs separate network traffic logically, but firewall rules must control which networks can communicate. Where appropriate, block access by default and allow only the specific connections required. Incorrect rules can disconnect equipment or expose protected devices. Do not copy advanced configurations without understanding them."
     },
     {
       "what": "Remote administration allows a router's management interface to be accessed from outside the home network. This is different from remotely using devices through a properly configured VPN.",
@@ -1026,7 +1027,7 @@ const stepLessons = {
         "If you decide to disable UPnP, test games, communications and other services that may rely on automatic port mapping.",
         "Avoid creating new forwarding rules unless there is a clear requirement and you understand the exposure."
       ],
-      "check": "Review the saved rules and confirm that each remaining entry has a known purpose and intended device. Test any application affected by a change.",
+      "check": "Review the saved rules and confirm that each remaining entry has a known purpose and intended device. If the router displays active UPnP mappings separately, review those as well and investigate entries you cannot identify. Test any application affected by a change.",
       "caution": "Disabling UPnP can affect some applications. Removing a required rule can break a service, while leaving an unnecessary rule can expose it. Do not forward ports to unfamiliar devices or services."
     },
     {
@@ -1082,7 +1083,7 @@ const stepLessons = {
         "Review which hosts respond and compare them with your router's device list.",
         "Only move on to service detection for a specific device when you have permission and understand what the scan tests."
       ],
-      "check": "Compare the discovery results with known devices and record differences. Understand that devices may not respond to discovery probes even when they are connected.",
+      "check": "Compare the discovery results with known devices and record differences. Devices may not respond to discovery probes even when connected because firewalls or other network settings can suppress responses. Nmap's -sn option performs host discovery without a port scan; it is not a complete security assessment.",
       "caution": "Only scan networks and devices you own or have explicit permission to assess. Do not scan public networks, workplaces or neighbours' equipment. Avoid aggressive scan options and vulnerability scripts as a beginner. Results can be incomplete or misleading."
     },
     {
@@ -1092,7 +1093,7 @@ const stepLessons = {
         "Write down the question you want to answer before selecting a tool.",
         "For a basic view of Wi-Fi or connected devices, investigate the features and platform support of WiFiman.",
         "For authorised host and service discovery, investigate Nmap.",
-        "For learning how network traffic works, investigate Wireshark and begin with sample captures or your own test traffic.",
+        "For learning how network traffic works, investigate Wireshark and begin with sample captures or your own test traffic. HTTPS normally protects the contents of web communications, but some connection metadata, such as IP addresses, timing and traffic volumes, may remain visible. Packet capture may require elevated permissions, depending on the operating system and configuration.",
         "For blocking selected domains through DNS, compare Pi-hole and NextDNS, including their hosting and privacy models.",
         "Read the official documentation and understand what information each tool collects or can reveal before using it."
       ],
@@ -1137,7 +1138,7 @@ const stepLessons = {
         "Before changing a setting, record its previous value and make one change at a time.",
         "After each change, test internet access and the devices or services that depend on it.",
         "If access is lost, follow the manufacturer's documented recovery procedure. Understand the consequences before using a factory reset.",
-        "If provider connection details are required, establish how to obtain them before resetting the router."
+        "Depending on the provider, router and broadband service, recovery may require broadband login details, connection settings such as VLAN configuration, or telephone and VoIP settings. Ask your provider which details or settings apply and how to restore them. Some provider-supplied routers may retrieve their settings automatically, but do not assume this."
       ],
       "check": "Confirm that you know how to reconnect to the router, where the backup is stored and how to contact your provider. Record any recovery limitations.",
       "caution": "A factory reset may remove Wi-Fi names, passwords, provider settings and custom firewall rules. Do not reset a router casually or assume a saved configuration can be restored to different hardware."
@@ -1208,7 +1209,10 @@ const stepLessons = {
         "Set a strong, unique password for the mobile-provider account and enable its strongest suitable authentication.",
         "Use an account PIN or additional verification if the provider offers it. Do not reuse your telephone voicemail PIN as an account password.",
         "Where important services support passkeys or authenticator-based methods, consider reducing reliance on text-message codes.",
-        "If your number unexpectedly stops working, contact your provider promptly using another telephone or its verified support channel."
+        "If your number unexpectedly stops working, contact your provider promptly using another telephone or its verified support channel.",
+        "If you suspect an unauthorised SIM or number transfer, contact your provider immediately from another telephone or its verified support channel. Tell it you suspect SIM-swap fraud and ask it to secure the account and explain how to restore control of your number.",
+        "Secure important accounts, starting with your email account. From a trusted device, change passwords for affected accounts, review recovery details and sign-in sessions, and remove access you cannot recognise.",
+        "Contact your bank or payment provider if financial accounts or transactions may be at risk. Report suspected fraud through the official reporting service for your UK nation."
       ],
       "check": "You know how your provider verifies SIM or number-transfer requests, have secured the provider account and know how to report an unexplained loss of service.",
       "caution": "A loss of signal does not prove a SIM-swap attack; network faults and device problems can cause similar symptoms. Verify the cause with the provider before making account changes."
@@ -1249,7 +1253,9 @@ const stepLessons = {
         "Contact the organisation through a verified official channel. Explain that you suspect identity misuse and ask it to secure the affected account or application.",
         "Contact your bank or payment provider immediately if financial accounts or transactions may be affected.",
         "Check important email, mobile-provider and financial accounts for unfamiliar recovery changes, sessions or transactions.",
-        "Use the current official UK government guidance to find the correct fraud or identity-misuse reporting route for your location and circumstances. Reporting arrangements can differ between UK nations and incident types.",
+        "In England, Wales and Northern Ireland, report fraud and cyber crime through Report Fraud at reportfraud.police.uk. Report Fraud has replaced Action Fraud.",
+        "In Scotland, report fraud and cyber crime directly to Police Scotland on 101. Do not use Report Fraud for Scottish incidents.",
+        "If a crime is in progress or someone is in immediate danger, call 999. For a non-emergency police matter, use 101.",
         "If identity documents may have been lost or misused, contact the issuing organisation through its official channel and follow its advice.",
         "Keep a dated record of reports, advice, reference numbers and actions still outstanding."
       ],
@@ -1464,7 +1470,7 @@ const stepLessons = {
         "Seek qualified assistance if the device contains important information or the signs suggest serious compromise."
       ],
       "check": "The suspected device is disconnected from ordinary network access and is not being used to access sensitive accounts.",
-      "caution": "Do not assume that disconnecting a device removes malware. Some incidents require specialist investigation. Avoid switching off or changing a device if an organisation's incident-response team has instructed you to preserve its current state."
+      "caution": "Disconnecting a device does not remove malware. Do not automatically power off, wipe or reset it: these actions may destroy evidence or complicate recovery. If an organisation's incident-response team is responsible, follow its instructions. If there is immediate danger to people or critical services, prioritise safety and contact emergency services."
     },
     {
       "what": "Digital evidence includes original messages, account alerts, transaction records, file timestamps, screenshots and other information that may help establish what happened. Evidence can be lost through deletion, resets or poorly chosen cleanup actions.",
@@ -1519,7 +1525,7 @@ const stepLessons = {
         "Identify which providers, organisations or people are directly affected.",
         "Contact each through a genuine website, application, card number or previously verified contact route.",
         "Give a factual account of what happened, the dates involved and the actions already taken.",
-        "Use the current official UK government guidance to identify the appropriate reporting route for the type of incident and your UK nation.",
+        "For suspected fraud or cybercrime in England, Wales or Northern Ireland, use Report Fraud at reportfraud.police.uk. In Scotland, contact Police Scotland on 101. In an emergency, call 999. For other incidents, follow the relevant provider, employer or official service's reporting process.",
         "Keep case references, dates, instructions and copies of relevant correspondence.",
         "Record which accounts and devices have been secured, which backups have been checked and which questions remain unresolved.",
         "Review the cause and consider practical changes that could reduce the chance or impact of a similar incident."
@@ -1776,6 +1782,8 @@ function renderHome() {
    </div>
   </section>
 
+  <p class="local-note"><strong>Security information changes constantly.</strong> These guides are reviewed and maintained, but instructions can become outdated as threats, software and operating systems change. Check current official guidance before making important security changes. Keep devices and applications updated, review your security practices regularly, and remember that no guide can guarantee complete security.</p>
+
   <div class="search-heading">
    <div>
     <p class="eyebrow">Explore the security library</p>
@@ -1963,6 +1971,86 @@ function renderTopic(id) {
  });
 }
 
+function renderTools() {
+ const library = window.HIGGIN_TOOL_LIBRARY || [];
+ const categories = [...new Set(library.map(tool => tool.category))];
+ const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+  "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+ }[char]));
+
+ const referenceLinks = tool => String(tool.reference || "")
+  .split(";")
+  .map((item, index) => {
+   const match = item.trim().match(/^(.*?):\s*(https?:\/\/\S+)$/);
+   if (!match) return "";
+   return `<a href="${esc(match[2])}" target="_blank" rel="noopener noreferrer">${esc(match[1] || `Reference ${index + 1}`)} ↗</a>`;
+  })
+  .filter(Boolean)
+  .join(" <span>·</span> ");
+
+ const toolIconByCategory = {
+  "Password managers": "password.svg",
+  "Two-factor authentication": "authenticator.svg",
+  "File and drive encryption": "encryption.svg",
+  "Device and malware protection": "protection.svg",
+  "Firewall and network protection": "network.svg",
+  "Backup and recovery": "backup.svg",
+  "Browser and privacy tools": "browser.svg",
+  "Secure communications": "communications.svg",
+  "File integrity and secure deletion": "integrity.svg",
+  "Security checks and breach lookup": "investigation.svg",
+  "Advanced and specialist tools": "general.svg"
+ };
+ const toolIconByName = {
+  "Mozilla Firefox": "firefox.svg",
+  "KeePassXC": "password.svg"
+ };
+
+ app.innerHTML = `<a href="#" class="back" data-view="home">← Dashboard</a>
+  <p class="eyebrow">Software, utilities and practical guides</p>
+  <h1>Security Tools Library</h1>
+  <p class="intro">Understand what each tool does, whether it is suitable for your device, how to use it safely, and how to check and recover from problems.</p>
+  <p class="tool-warning"><strong>Before using a tool:</strong> read its privacy and safety information. Some online services receive information you submit and may share results. Never upload confidential files, passwords, recovery codes or private links unless you understand the consequences.</p>
+  <label class="tool-search-label" for="tool-search">Find a tool</label>
+  <input id="tool-search" class="tool-search" type="search" placeholder="Search by name, purpose or category">
+  <p id="tool-result-count" class="muted tool-result-count">${library.length} tools listed</p>
+  <p class="muted tool-review-note">Catalogue review: 28 December 2026. Software, services, features and privacy terms can change. Check official guidance before installation or important changes.</p>
+  ${categories.map(category => {
+   const entries = library.filter(tool => tool.category === category);
+   return `<section class="tool-group" data-tool-group>
+    <h2>${esc(category)}</h2>
+    ${entries.map(tool => `<article class="tool-entry" data-tool-entry>
+     <details class="tool-detail">
+      <summary><span class="tool-title"><img class="tool-icon" src="assets/tool-icons/${toolIconByName[tool.name] || toolIconByCategory[tool.category] || "general.svg"}" alt="" aria-hidden="true"><a class="tool-name-link" href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${esc(tool.name)} ↗</a></span><span class="tool-level">${esc(tool.level)}</span></summary>
+      <div class="tool-detail-content">
+       <p><strong>What it does:</strong> ${esc(tool.purpose)}</p>
+       <dl class="tool-facts">
+        <div><dt>Platforms</dt><dd>${esc(tool.platforms)}</dd></div>
+        <div><dt>Cost</dt><dd>${esc(tool.cost)}</dd></div>
+        <div><dt>Account</dt><dd>${esc(tool.account)}</dd></div>
+        <div><dt>Internet</dt><dd>${esc(tool.internet)}</dd></div>
+        <div><dt>Licence</dt><dd>${esc(tool.licence)}</dd></div>
+       </dl>
+       <h3>How to use it</h3>
+       <ol>${(tool.steps || []).map(step => `<li>${esc(step)}</li>`).join("")}</ol>
+       <h3>Privacy and safety</h3>
+       <p>${esc(tool.privacy)}</p>
+       <h3>Limitations</h3>
+       <p>${esc(tool.limits)}</p>
+       <h3>How to verify</h3>
+       <p>${esc(tool.verify)}</p>
+       <h3>Recovery and problems</h3>
+       <p>${esc(tool.recovery)}</p>
+       <p class="tool-links"><a href="${esc(tool.url)}" target="_blank" rel="noopener noreferrer">Official website or project ↗</a></p>
+       ${referenceLinks(tool) ? `<p class="tool-links">${referenceLinks(tool)}</p>` : ""}
+      </div>
+     </details>
+    </article>`).join("")}
+   </section>`;
+  }).join("")}
+  <p class="tool-end-note">A tool is only useful when it answers a defined question. A scan, score or clean result is not proof that a device, file, account or website is secure. Reading a guide does not itself mean that a precaution has been completed or verified.</p>`;
+}
+
 function renderView(view) {
  currentView = view;
  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("active", a.dataset.view === view));
@@ -1975,14 +2063,7 @@ function renderView(view) {
    <ul class="topic-list">${list.map(topicLink).join("")}</ul>`;
   return;
  }
- if (view === "tools") {
-  app.innerHTML = `<a href="#" class="back" data-view="home">← Dashboard</a>
-   <p class="eyebrow">Software and utilities</p><h1>Tools</h1>
-   <p class="intro">The tool catalogue will identify established software, explain what each tool does, and provide platform and licence information.</p>
-   <p>Tool integrations are not yet enabled. No software is installed, downloaded or launched automatically.</p>
-   <p class="muted">Initial focus: password management, authentication, file encryption and backup utilities.</p>`;
-  return;
- }
+ if (view === "tools") return renderTools();
  if (view === "recover") {
   app.innerHTML = `<a href="#" class="back" data-view="home">← Dashboard</a>
    <p class="eyebrow">Continuity</p><h1>Recovery</h1>
@@ -2007,6 +2088,23 @@ document.addEventListener("click", e => {
   e.preventDefault();
   renderView(view.dataset.view);
  }
+});
+
+document.addEventListener("input", e => {
+ const search = e.target.closest("#tool-search");
+ if (!search) return;
+ const query = search.value.trim().toLowerCase();
+ let visible = 0;
+ document.querySelectorAll("[data-tool-entry]").forEach(entry => {
+  const match = entry.textContent.toLowerCase().includes(query);
+  entry.hidden = !match;
+  if (match) visible++;
+ });
+ document.querySelectorAll("[data-tool-group]").forEach(group => {
+  group.hidden = !group.querySelector("[data-tool-entry]:not([hidden])");
+ });
+ const count = document.getElementById("tool-result-count");
+ if (count) count.textContent = `${visible} tool${visible === 1 ? "" : "s"} shown`;
 });
 
 document.getElementById("platform").textContent =

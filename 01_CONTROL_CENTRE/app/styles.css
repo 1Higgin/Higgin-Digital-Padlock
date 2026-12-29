@@ -706,3 +706,87 @@ footer {
 .topic-heading .topic-arrow {
   flex: 0 0 auto;
 }
+
+/* Security Tools Library */
+.tool-warning {
+  margin:18px 0;
+  padding:12px 0;
+  border-top:1px solid rgba(255,190,100,.45);
+  border-bottom:1px solid rgba(255,190,100,.45);
+  color:#e8d5b8;
+  line-height:1.6;
+}
+.tool-search-label { display:block; margin:22px 0 7px; color:#dce8fa; font-weight:650; }
+.tool-search {
+  display:block; width:100%; max-width:520px; box-sizing:border-box;
+  padding:11px 12px; border:1px solid #40516c; border-radius:7px;
+  background:#101a2a; color:#f1f6ff; font:inherit;
+}
+.tool-search:focus { outline:2px solid var(--accent); outline-offset:2px; }
+.tool-result-count,.tool-review-note { margin:8px 0; }
+.tool-group { margin:28px 0; }
+.tool-group h2 { margin:0 0 8px; color:#83d9ff; font-size:1.12rem; }
+.tool-entry { border-bottom:1px solid rgba(130,155,190,.22); }
+.tool-detail summary {
+  display:flex; align-items:baseline; justify-content:space-between; gap:14px;
+  padding:13px 0; color:#edf4ff; cursor:pointer; font-weight:700; line-height:1.4;
+}
+.tool-detail summary:hover { color:var(--accent); }
+.tool-title {
+ display:inline-flex;
+ align-items:center;
+ gap:10px;
+ min-width:0;
+}
+.tool-icon {
+ width:23px;
+ height:23px;
+ flex:0 0 23px;
+ display:block;
+}
+.tool-name-link {
+ color:inherit;
+ text-decoration:none;
+}
+.tool-name-link:hover {
+ color:var(--accent);
+ text-decoration:underline;
+}
+.tool-name-link:focus-visible {
+ outline:2px solid var(--accent);
+ outline-offset:3px;
+}
+.tool-level { color:#8fa2bf; font-size:.78rem; font-weight:500; text-align:right; }
+.tool-detail-content { padding:0 0 18px 18px; color:#c0cde0; line-height:1.65; }
+.tool-detail-content h3 { margin:14px 0 5px; color:#eaf3ff; font-size:1rem; }
+.tool-detail-content ol { padding-left:22px; }
+.tool-detail-content li { margin:7px 0; }
+.tool-links { margin-top:14px; }
+.tool-links a { color:#83d9ff; }
+.tool-end-note { margin:28px 0 10px; color:#9eb0c9; line-height:1.6; }
+@media (max-width:600px) {
+ .tool-detail summary { align-items:flex-start; flex-direction:column; gap:3px; }
+ .tool-level { text-align:left; }
+ .tool-detail-content { padding-left:8px; }
+}
+
+/* Security Tools Library — tool information */
+.tool-facts {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+ gap:9px 22px;
+ margin:16px 0;
+ padding:12px 0;
+ border-top:1px solid rgba(130,155,190,.22);
+ border-bottom:1px solid rgba(130,155,190,.22);
+}
+.tool-facts div { min-width:0; }
+.tool-facts dt {
+ color:#83d9ff;
+ font-weight:700;
+ font-size:.85rem;
+}
+.tool-facts dd {
+ margin:2px 0 0;
+ overflow-wrap:break-word;
+}

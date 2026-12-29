@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#080d19">
 <title>HIGGIN DIGITAL PADLOCK</title>
 <link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="../manifest.webmanifest">
 </head>
 <body>
 <header>
@@ -40,6 +41,15 @@
   <span id="platform"></span>
 </footer>
 
+<script src="../SECURITY_TOOLS_LIBRARY/tools.js"></script>
 <script src="app.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("../service-worker.js", { scope: "../" })
+      .catch(error => console.error("Service worker registration failed:", error));
+  });
+}
+</script>
 </body>
 </html>
