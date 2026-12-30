@@ -78,3 +78,26 @@ HIGGIN DIGITAL PADLOCK is a separate project. It must not share application code
 ## Important
 
 Never place real passwords, recovery codes, private keys, vault files or sensitive personal documents in this development repository.
+
+
+## Version 1.0.0 — USB use
+
+The released educational PWA is also distributed as a portable website
+folder for use from a USB drive.
+
+1. Extract `HIGGIN_DIGITAL_PADLOCK_1.0.0.zip` onto the USB drive.
+2. Keep the extracted folder structure intact.
+3. Open `START_HERE.html` in a modern browser.
+4. Select **OPEN DIGITAL PADLOCK**.
+
+The application can be launched directly from the extracted USB folder.
+Direct local-file use does not provide PWA installation or service-worker
+caching. External reference websites require an internet connection.
+Browser handling of local files may affect saved learning progress.
+
+For installation as a PWA, use the HTTPS version:
+https://1higgin.github.io/Higgin-Digital-Padlock/app/
+
+The USB package was successfully launched from DATA32 on 30 December 2026.
+This confirms the launch procedure, not full compatibility across all
+operating systems and browsers.

@@ -60,3 +60,26 @@ No existing password database, operating-system configuration or personal securi
 ## 8. Long-term objective
 
 Create a reliable, understandable and portable security toolkit that works across supported computers, remains useful offline and gives the user clear control over its operations.
+
+
+## Version 1.0.0 distribution update — 30 December 2026
+
+The released educational PWA has an additional portable USB distribution.
+
+The release ZIP includes `START_HERE.html`, which provides an entry page
+for launching `app/index.html` from an extracted USB folder.
+
+Two distinct usage methods are supported:
+
+- **USB launch:** Open the extracted package's `START_HERE.html` and
+  launch the application as a local website.
+- **PWA installation:** Open the HTTPS application address in a supported
+  browser and use its installation option.
+
+Direct USB file launch does not provide service-worker caching or PWA
+installation. External reference links require internet access. Saved
+progress from local-file use may depend on browser behaviour.
+
+A launch test on DATA32 using Linux Mint and a browser succeeded on
+30 December 2026. This was a basic launch test, not a complete
+cross-platform compatibility test.
